@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - VFX Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Header */
+        .page-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 30px;
+        }
+
+        /* Sidebar - Filter */
+        .sidebar {
+            width: 250px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 20px;
+            color: #667eea;
+            font-size: 18px;
+        }
+
+        .filter-group {
+            margin-bottom: 25px;
+        }
+
+        .filter-group h4 {
+            margin-bottom: 12px;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .filter-option input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+        }
+
+        .price-range {
+            margin-bottom: 10px;
+        }
+
+        .price-range input {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .content-header h2 {
+            color: #667eea;
+        }
+
+        .sort-dropdown {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+        }
+
+        /* Category Grid */
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .category-card-image.koro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .category-card-content {
+            padding: 20px;
+        }
+
+        .category-card-content h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .category-card-content p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: #e8e8ff;
+            color: #667eea;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 5px;
+            margin-bottom: 10px;
+        }
+
+        .category-badge.koro {
+            background: #ffe8ec;
+            color: #f5576c;
+        }
+
+        .category-count {
+            font-size: 12px;
+            color: #999;
+        }
+
+        .view-button {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-button:hover {
+            background-color: #764ba2;
+        }
+
+        /* KORO Featured Section */
+        .koro-featured {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .koro-featured h2 {
+            margin-bottom: 10px;
+        }
+
+        .koro-featured p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin: 8px 0;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            text-align: center;
+            color: #bbb;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">🎨 VFX Hub</div>
+            <ul class="nav-links">
+                <li><a href="landing.html">Home</a></li>
+                <li><a href="category.html">Categories</a></li>
+                <li><a href="content.html">Content</a></li>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="#login">LOGIN</a></li>
+                <li><a href="#register">REGISTER</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>📂 Product Categories</h1>
+        <p>Browse our comprehensive collection of premium products and services</p>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar Filter -->
+        <aside class="sidebar">
+            <h3>🔍 Filters</h3>
+
+            <div class="filter-group">
+                <h4>Brand</h4>
+                <div class="filter-option">
+                    <input type="checkbox" id="koro" checked>
+                    <label for="koro">KORO Premium</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="standard">
+                    <label for="standard">Standard</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="pro">
+                    <label for="pro">Professional</label>
+                </div>
+            </div>
+
+            <div class="filter-group">
+                <h4>Price Range</h4>
+                <div class="price-range">
+                    <label>$ 0 - $ 500</label>
+                </div>
+                <input type="range" min="0" max="1000" value="500">
+            </div>
+
+            <div class="filter-group">
+                <h4>Category Type</h4>
+                <div class="filter-option">
+                    <input type="checkbox" checked>
+                    <label>All Categories</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox">
+                    <label>Services</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox">
+                    <label>Software</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox">
+                    <label>Hardware</label>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- KORO Featured Section -->
+            <div class="koro-featured">
+                <h2>✨ KORO Exclusive Collection</h2>
+                <p>Discover premium products from the KORO brand - trusted worldwide for excellence and innovation</p>
+            </div>
+
+            <!-- Content Header -->
+            <div class="content-header">
+                <h2>All Categories</h2>
+                <select class="sort-dropdown" onchange="sortCategories(this.value)">
+                    <option value="">Sort by: Most Popular</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="newest">Newest First</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+
+            <!-- Category Grid -->
+            <div class="category-grid">
+                <!-- KORO Premium Categories -->
+                <div class="category-card">
+                    <div class="category-card-image koro">🌟 KORO Elite</div>
+                    <div class="category-card-content">
+                        <span class="category-badge koro">KORO</span>
+                        <h3>KORO Premium Software Suite</h3>
+                        <p>Professional-grade software tools designed for creative professionals and enterprises.</p>
+                        <p class="category-count">245 products</p>
+                        <button class="view-button" onclick="viewCategory('koro-software')">View Products →</button>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-card-image koro">💎 KORO Exclusive</div>
+                    <div class="category-card-content">
+                        <span class="category-badge koro">KORO</span>
+                        <h3>KORO Hardware Solutions</h3>
+                        <p>Premium hardware components and devices optimized for maximum performance.</p>
+                        <p class="category-count">189 products</p>
+                        <button class="view-button" onclick="viewCategory('koro-hardware')">View Products →</button>
+                    </div>
+                </div>
+
+                <!-- Standard Categories -->
+                <div class="category-card">
+                    <div class="category-card-image">📦 Products</div>
+                    <div class="category-card-content">
+                        <span class="category-badge">Standard</span>
+                        <h3>General Products</h3>
+                        <p>Wide selection of quality products for various professional and personal needs.</p>
+                        <p class="category-count">512 products</p>
+                        <button class="view-button" onclick="viewCategory('products')">View Products →</button>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-card-image">📱 Digital Services</div>
+                    <div class="category-card-content">
+                        <span class="category-badge">Standard</span>
+                        <h3>Online Services</h3>
+                        <p>Comprehensive digital services including support, consulting, and integration.</p>
+                        <p class="category-count">78 services</p>
+                        <button class="view-button" onclick="viewCategory('services')">View Services →</button>
+                    </div>
+                </div>
+
+                <!-- Professional Categories -->
+                <div class="category-card">
+                    <div class="category-card-image">🔧 Tools</div>
+                    <div class="category-card-content">
+                        <span class="category-badge">Professional</span>
+                        <h3>Professional Tools</h3>
+                        <p>Enterprise-level tools and utilities for advanced workflows and operations.</p>
+                        <p class="category-count">156 tools</p>
+                        <button class="view-button" onclick="viewCategory('tools')">View Tools →</button>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-card-image">📚 Resources</div>
+                    <div class="category-card-content">
+                        <span class="category-badge">Professional</span>
+                        <h3>Learning Resources</h3>
+                        <p>Educational materials, guides, and documentation for skill development.</p>
+                        <p class="category-count">342 resources</p>
+                        <button class="view-button" onclick="viewCategory('resources')">View Resources →</button>
+                    </div>
+                </div>
+
+                <!-- Additional Categories -->
+                <div class="category-card">
+                    <div class="category-card-image">🎨 Creative</div>
+                    <div class="category-card-content">
+                        <span class="category-badge">Standard</span>
+                        <h3>Creative Assets</h3>
+                        <p>Templates, designs, and creative resources for media production.</p>
+                        <p class="category-count">423 assets</p>
+                        <button class="view-button" onclick="viewCategory('creative')">View Assets →</button>
+                    </div>
+                </div>
+
+                <div class="category-card">
+                    <div class="category-card-image">🌐 Web Solutions</div>
+                    <div class="category-card-content">
+                        <span class="category-badge">Professional</span>
+                        <h3>Web & Cloud</h3>
+                        <p>Cloud platforms, web services, and hosting solutions for scalability.</p>
+                        <p class="category-count">267 solutions</p>
+                        <button class="view-button" onclick="viewCategory('web')">View Solutions →</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="landing.html">Home</a></li>
+                    <li><a href="category.html">Categories</a></li>
+                    <li><a href="content.html">Content</a></li>
+                    <li><a href="#">Browse All</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">KORO Premium</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Resources</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Contact Support</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Documentation</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 VFX Hub | KORO Premium Brand | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        function viewCategory(categoryId) {
+            window.location.href = `content.html?category=${categoryId}`;
+        }
+
+        function sortCategories(sortType) {
+            console.log('Sorting by:', sortType);
+            // Sorting logic would go here
+        }
+    </script>
+</body>
+
+</html>

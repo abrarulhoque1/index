@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content & Details - VFX Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            font-size: 14px;
+        }
+
+        .breadcrumb a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Content Layout */
+        .content-layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        /* Product Detail */
+        .product-detail {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .product-image.koro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .product-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .product-badge {
+            display: inline-block;
+            background: #e8e8ff;
+            color: #667eea;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .product-badge.koro {
+            background: #ffe8ec;
+            color: #f5576c;
+        }
+
+        .product-rating {
+            color: #f5a623;
+            font-size: 14px;
+        }
+
+        .product-title {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .product-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .product-specs {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .spec-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .spec-item:last-child {
+            border-bottom: none;
+        }
+
+        .spec-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .spec-value {
+            color: #666;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .price-box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .price-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 36px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .price.koro {
+            color: #f5576c;
+        }
+
+        .discount {
+            background: #e8f4f8;
+            color: #667eea;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .wishlist-btn {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .wishlist-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-box h4 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        /* Content Tabs */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+            border-bottom: 2px solid #eee;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .tab-button {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+        }
+
+        .tab-button:hover {
+            color: #667eea;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .tab-content p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            color: #666;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        /* Related Products */
+        .related-section {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-top: 40px;
+        }
+
+        .related-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .related-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .related-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .related-card-image {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .related-card h4 {
+            margin: 10px 0;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .related-card p {
+            color: #667eea;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        /* KORO Featured */
+        .koro-banner {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .koro-banner h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .koro-banner p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin: 8px 0;
+        }
+
+        .footer-section a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #667eea;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            text-align: center;
+            color: #bbb;
+        }
+
+        @media (max-width: 768px) {
+            .content-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .price {
+                font-size: 28px;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .related-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">🎨 VFX Hub</div>
+            <ul class="nav-links">
+                <li><a href="landing.html">Home</a></li>
+                <li><a href="category.html">Categories</a></li>
+                <li><a href="content.html">Content</a></li>
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="#login">LOGIN</a></li>
+                <li><a href="#register">REGISTER</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="landing.html">Home</a> / <a href="category.html">Categories</a> / <span id="breadcrumb-current">Product
+            Details</span>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Content Layout -->
+        <div class="content-layout">
+            <!-- Product Detail -->
+            <div class="product-detail">
+                <div class="product-image koro">KORO Premium Product</div>
+
+                <div class="product-meta">
+                    <span class="product-badge koro">KORO Premium</span>
+                    <span class="product-badge">Bestseller</span>
+                    <span class="product-rating">★★★★★ (287 reviews)</span>
+                </div>
+
+                <h1 class="product-title">KORO Professional Suite - Premium Edition</h1>
+
+                <p class="product-description">
+                    Experience the pinnacle of professional tools with the KORO Premium Suite. Designed for creative
+                    professionals, enterprises, and teams that demand excellence. This comprehensive solution combines
+                    cutting-edge technology with intuitive design to transform your workflow.
+                </p>
+
+                <div class="product-specs">
+                    <div class="spec-item">
+                        <span class="spec-label">Category:</span>
+                        <span class="spec-value">Premium Software Suite</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Version:</span>
+                        <span class="spec-value">5.2.0 (Latest)</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">License Type:</span>
+                        <span class="spec-value">Enterprise + Support</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Support:</span>
+                        <span class="spec-value">24/7 Priority Support</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Platform:</span>
+                        <span class="spec-value">Windows, macOS, Linux</span>
+                    </div>
+                    <div class="spec-item">
+                        <span class="spec-label">Updates:</span>
+                        <span class="spec-value">Lifetime Free Updates</span>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs">
+                    <button class="tab-button active" onclick="switchTab(event, 'description')">Description</button>
+                    <button class="tab-button" onclick="switchTab(event, 'features')">Features</button>
+                    <button class="tab-button" onclick="switchTab(event, 'requirements')">Requirements</button>
+                    <button class="tab-button" onclick="switchTab(event, 'reviews')">Reviews</button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div id="description" class="tab-content active">
+                    <h3>Product Description</h3>
+                    <p>
+                        The KORO Professional Suite represents the culmination of years of research and development.
+                        It's engineered to provide unparalleled performance, reliability, and ease of use. Whether
+                        you're a freelancer, small team, or large enterprise, this solution scales to meet your needs.
+                    </p>
+                    <p>
+                        Key highlights include advanced automation, seamless integration with existing tools,
+                        comprehensive documentation, and dedicated customer support. The KORO Premium Suite has been
+                        trusted by thousands of professionals worldwide to deliver exceptional results.
+                    </p>
+                    <p>
+                        Every update brings new features, performance improvements, and security enhancements. Your
+                        investment is protected with lifetime free updates and continuous development.
+                    </p>
+                </div>
+
+                <div id="features" class="tab-content">
+                    <h3>Premium Features</h3>
+                    <ul class="feature-list">
+                        <li>Advanced Automation Engine</li>
+                        <li>Real-time Collaboration Tools</li>
+                        <li>AI-Powered Optimization</li>
+                        <li>Enterprise Security Standards</li>
+                        <li>Custom Integration APIs</li>
+                        <li>Advanced Analytics Dashboard</li>
+                        <li>Bulk Operations Support</li>
+                        <li>Priority Processing</li>
+                        <li>Custom Training Programs</li>
+                        <li>Dedicated Account Manager</li>
+                    </ul>
+                </div>
+
+                <div id="requirements" class="tab-content">
+                    <h3>System Requirements</h3>
+                    <p><strong>Minimum Requirements:</strong></p>
+                    <ul class="feature-list">
+                        <li>Processor: Intel Core i5 or AMD Ryzen 5</li>
+                        <li>RAM: 8 GB (16 GB recommended)</li>
+                        <li>Storage: 2 GB available space</li>
+                        <li>Internet: 10 Mbps connection</li>
+                        <li>Operating System: Windows 10/11, macOS 11+, Ubuntu 20.04+</li>
+                    </ul>
+                </div>
+
+                <div id="reviews" class="tab-content">
+                    <h3>Customer Reviews</h3>
+                    <p><strong>★★★★★ 4.8 out of 5 stars</strong></p>
+                    <p>"Outstanding product! The KORO Premium Suite has transformed our workflow. Highly recommended!" -
+                        John Smith, Creative Director</p>
+                    <p>"Best investment we made for our team. Support is exceptional and the features are powerful." -
+                        Sarah Johnson, Founder</p>
+                    <p>"The attention to detail and user experience is unmatched. Worth every penny." - Mike Chen,
+                        Technical Lead</p>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <!-- Price Box -->
+                <div class="price-box">
+                    <div class="price-label">Premium Price</div>
+                    <div class="price koro">$ 599</div>
+                    <div class="discount">Save 20% on Annual Plans</div>
+                    <button class="add-to-cart-btn" onclick="alert('Added KORO Premium Suite to cart!')">Add to
+                        Cart</button>
+                    <button class="wishlist-btn" onclick="alert('Added to wishlist!')">♥ Add to Wishlist</button>
+                </div>
+
+                <!-- Info Box -->
+                <div class="info-box">
+                    <h4>💼 What's Included</h4>
+                    <div class="info-item">✓ Full Version License</div>
+                    <div class="info-item">✓ All Updates (1 Year)</div>
+                    <div class="info-item">✓ Priority Support</div>
+                    <div class="info-item">✓ Training Materials</div>
+                    <div class="info-item">✓ API Access</div>
+                    <div class="info-item">✓ Community Forum</div>
+                </div>
+
+                <!-- Shipping Info -->
+                <div class="info-box">
+                    <h4>📦 Delivery Information</h4>
+                    <div class="info-item">✓ Instant Digital Delivery</div>
+                    <div class="info-item">✓ Download Link via Email</div>
+                    <div class="info-item">✓ Lifetime Access</div>
+                    <div class="info-item">✓ 30-Day Money Back</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KORO Banner -->
+        <div class="koro-banner">
+            <h3>🌟 Why Choose KORO?</h3>
+            <p>KORO Premium is trusted by leading enterprises worldwide. We deliver excellence, innovation, and
+                unparalleled customer satisfaction with every product.</p>
+        </div>
+
+        <!-- Related Products -->
+        <div class="related-section">
+            <h3>🔗 Related Products</h3>
+            <div class="related-grid">
+                <div class="related-card">
+                    <div class="related-card-image">Product A</div>
+                    <h4>KORO Standard Suite</h4>
+                    <p>$ 299</p>
+                </div>
+                <div class="related-card">
+                    <div class="related-card-image">Product B</div>
+                    <h4>KORO Enterprise</h4>
+                    <p>$ 999</p>
+                </div>
+                <div class="related-card">
+                    <div class="related-card-image">Product C</div>
+                    <h4>KORO Pro Tools</h4>
+                    <p>$ 449</p>
+                </div>
+                <div class="related-card">
+                    <div class="related-card-image">Product D</div>
+                    <h4>KORO Support Pack</h4>
+                    <p>$ 199</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="landing.html">Home</a></li>
+                    <li><a href="category.html">Categories</a></li>
+                    <li><a href="content.html">Content</a></li>
+                    <li><a href="#">Product Details</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>KORO Products</h4>
+                <ul>
+                    <li><a href="#">Premium Suite</a></li>
+                    <li><a href="#">Enterprise</a></li>
+                    <li><a href="#">Pro Tools</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support & Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Tutorials</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal & Compliance</h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">License Agreement</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 VFX Hub | KORO Premium Brand | All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(event, tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
